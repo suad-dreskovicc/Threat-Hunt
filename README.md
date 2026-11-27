@@ -82,6 +82,33 @@ Every event matters. Every query tells part of the story.
 
 The investigation demonstrates how a SOC analyst can use endpoint, network, package, and system telemetry to identify suspicious behavior and assess a potential enterprise-wide compromise.
 
+# Flag 1 - Which CI/CD pipeline job triggered the package update that brought the compromised dependency onto nb-cicd01?
+<img width="1902" height="905" alt="Screenshot 2026-11-27 234840_edited" src="https://github.com/user-attachments/assets/8f68c52b-e282-4a95-a6ba-012624c97ca0" />
+
+# Overview
+The weekly-dependency-update job on nb-cicd01 triggered the package update. CICDPipeline_CL records the job's first step (checkout) at 14:15:00 UTC and its pip-install step at 14:15:22 UTC. The job runs pip install with upgrade flags, pulling the newest available version of each dependency from PyPI without human review.
+
+# Flag 2 -What package was upgraded, and what were the previous and new version numbers?
+# <img width="1902" height="903" alt="Screenshot 2026-11-27 234840_edited" src="https://github.com/user-attachments/assets/c64b85ff-7a39-41d5-a451-24c981552fcc" />
+
+# Overview
+PackageAudit_CL records the upgrade from version 1.82.6 (the last clean version) to version 1.82.8 (the backdoored version published by TeamPCP). The install completed at 14:15:25 UTC on nb-cicd01.
+
+# Flag 3 - How much time elapsed between the pipeline's pip-install step and the litellm install record in PackageAudit_CL?
+
+<img width="1905" height="902" alt="Screenshot 2026-11-27 234840_edited" src="https://github.com/user-attachments/assets/ae74060a-f006-4be2-af02-af91139ac0e8" />
+
+<img width="1905" height="903" alt="Screenshot 2026-11-18 215025_edited" src="https://github.com/user-attachments/assets/62bb0807-1f4b-443c-abed-6ec493bf45e8" />
+
+# Overview
+The job's first step (checkout) ran at 14:15:00 and the pip-install step was logged at 14:15:22; the package install event was recorded at 14:15:25, a gap of approximately 3 seconds from the pip-install step. No human review gate existed between job initiation and package installation. The pipeline trusted the registry, downloaded the newest version, and installed it automatically.
+
+The nearly instantaneous gap confirms this was a fully automated process. The supply chain attack's success depends on this automation: the attacker publishes a malicious version, and the victim's pipeline pulls it without inspection.
+
+
+
+
+
 ## 📌 Final Assessment
 
 This hands-on threat-hunting exercise strengthened my practical experience with Microsoft security tools, KQL, Linux telemetry, and incident investigation.
