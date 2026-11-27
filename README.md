@@ -1,2 +1,0 @@
-# Threat-Hunt
-Operation "IRONSPINE"
