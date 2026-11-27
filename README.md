@@ -118,9 +118,3 @@ The focus was not simply finding suspicious activity, but understanding how the 
 **⚠️ Note:** This is a simulated threat-hunting environment. Final compromise and exfiltration conclusions must be based on verified investigation results.
 
 ---
-
-### 👨‍💻 Analyst Profile
-
-Aspiring SOC Analyst | Cybersecurity Portfolio
-
-*Learning by investigating. Improving through hands-on threat hunting. Building practical cybersecurity skills one investigation at a time.* 🔐
